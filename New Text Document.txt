@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Navbar</title>
+
+<style>
+/* =====================
+   RESET
+===================== */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* =====================
+   NAVBAR
+===================== */
+.navbar{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0a3cff;
+  padding: 15px 25px;
+  color: #fff;
+}
+
+.logo{
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links{
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a{
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+}
+
+/* Hamburger */
+.menu-icon{
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* =====================
+   MOBILE VIEW
+===================== */
+@media (max-width: 768px){
+  .menu-icon{
+    display: block;
+  }
+
+  .nav-links{
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: #0a3cff;
+    flex-direction: column;
+    text-align: center;
+    display: none;
+  }
+
+  .nav-links li{
+    padding: 15px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="logo">MyWebsite</div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+</nav>
+
+<script>
+function toggleMenu(){
+  const nav = document.getElementById("navLinks");
+  nav.style.display = nav.style.display === "flex" ? "none" : "flex";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Computer Skills Project</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="navbar.css">
+<style>
+html {
+  opacity: 1;
+}
+
+body.page-loading {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+body {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+
+
+
+body{
+  background:#f4f6f9;
+  color:#333;
+}
+
+/* Sections */
+.section{
+  padding:40px 20px;
+}
+
+.section h2{
+  color:#1a2c57;
+  margin-bottom:15px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .section {
+    padding: 30px 15px;
+  }
+
+  .section h2 {
+    font-size: 24px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+  }
+
+  .card h2 a {
+    font-size: 20px;
+  }
+
+  .btn-outline {
+    padding: 10px 25px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding: 20px 10px;
+  }
+
+  .section h2 {
+    font-size: 20px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card h3 {
+    font-size: 16px;
+  }
+
+  .card h2 a {
+    font-size: 18px;
+  }
+
+  .btn-outline {
+    padding: 8px 20px;
+    font-size: 14px;
+    width: 100%;
+  }
+}
+
+.btn-outline {
+  padding: 12px 35px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #6a11cb;
+  border: 2px solid #6a11cb;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.btn-outline:hover {
+  background-color: #6a11cb;
+  color: white;
+}
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+
+.card h3 {
+  color: BLACK;   /* same color as Formulas */
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-decoration: none; /* removes underline */
+}
+.card h2 a {
+  position: relative;
+  color: #1a2c57;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* underline line */
+.card h2 a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+/* hover effect */
+.card h2 a:hover::after {
+  transform: scaleX(1);
+}
+
+/* optional hover color */
+.card h2 a:hover {
+  color: #6a11cb;
+}
+.center-card {
+  display: flex;
+  justify-content: center;
+  margin: 100px 0;
+}
+.center-btn {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.dashboard-btn {
+  background-color: #0b3c5d;   /* same dark blue */
+  color: white;
+  padding: 18px 60px;
+  font-size: 22px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+}
+
+/* hover effect */
+.dashboard-btn:hover {
+  background-color: #094067;
+  transform: translateY(-3px);
+}
+.center-btn {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.dashboard-btn {
+  background-color: #0b3c5d;
+  color: white;
+  padding: 18px 60px;
+  font-size: 22px;
+  font-weight: 600;
+  border-radius: 8px;
+
+  /* FULL BORDER */
+  border: 3px solid #062f4f;
+
+  text-decoration: none;
+  display: inline-block;
+
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+/* hover */
+.dashboard-btn:hover {
+  background-color: #094067;
+  border-color: #0b3c5d;
+  transform: translateY(-3px);
+}
+
+/* Download button (matches dashboard style) */
+.download-btn {
+  background-color: #0b3c5d;
+  color: white;
+  padding: 14px 40px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 3px solid #062f4f;
+  text-decoration: none;
+  display: inline-block;
+  margin-left: 18px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+  background-color: #094067;
+  border-color: #0b3c5d;
+  transform: translateY(-3px);
+}
+
+/* Footer */
+.footer{
+  background:#1a2c57;
+  color:#fff;
+  text-align:center;
+  padding:15px;
+  margin-top:30px;
+}
+.full-btn {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  text-align: center;
+  text-decoration: none;
+
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  border-radius: 12px;
+  color: white;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+}
+
+.full-btn h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  text-decoration: underline;
+}
+
+.full-btn p {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.full-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+}
+
+
+</style>
+</head>
+
+<body><header class="navbar spotlight-nav" id="spotlightNav">
+  <div class="logo">
+    BALAKUMAR A
+    <span>Diploma Computer Science</span>
+  </div>
+
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="nav-links" id="navLinks">
+    <a href="index.html" class="nav-item active">Home</a>
+    <a href="visualization.html" class="nav-item">MyProject</a>
+    <a href="Myproject.html" class="nav-item">Skills</a>
+    <a href="contact.html" class="nav-item">Contact</a>
+
+    <!-- underline -->
+    <span class="nav-underline"></span>
+  </nav>
+</header>
+
+
+<!-- Navbar -->
+
+<!-- Hero -->
+
+
+
+
+<br>
+<div class="section" id="excel">
+ 
+  </div>
+
+<!-- Word -->
+<div class="section" id="word">
+  <h2>MS Word</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Document Creation</h3>
+      <p>Create and format documents</p>
+    </div>
+    <div class="card">
+      <h3>Tools</h3>
+      <p>Bold, Italic, Alignment, Font Size</p>
+    </div>
+    <div class="card">
+      <h3>Tables</h3>
+      <p>Create tables and insert images</p>
+    </div>
+  </div>
+</div>
+
+<!-- HTML -->
+<div class="section" id="html">
+  <h2>Basic HTML</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>HTML Tags</h3>
+      <p>html, head, body, p, h1-h6</p>
+    </div>
+    <div class="card">
+      <h3>Links & Images</h3>
+      <p>a, img, href, src</p>
+    </div>
+    <div class="card">
+      <h3>Forms</h3>
+      <p>input, button, form</p>
+    </div>
+  </div>
+</div>
+
+<!-- ChatGPT -->
+<div class="section" id="chatgpt">
+  <h2>Create Website using ChatGPT</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Idea Generation</h3>
+      <p>Project ideas and structure</p>
+    </div>
+    <div class="card">
+      <h3>Code Help</h3>
+      <p>HTML, CSS, JavaScript support</p>
+    </div>
+    <div class="card">
+      <h3>Error Fixing</h3>
+      <p>Debugging and improvement</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>Mini Project | Created by Student</p>
+</div>
+
+</body>
+<script>
+  // Hamburger menu toggle
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("navLinks");
+  const nav = document.getElementById("spotlightNav");
+  const items = document.querySelectorAll(".nav-item");
+  const underline = document.querySelector(".nav-underline");
+
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("active");
+    navLinks.classList.toggle("active");
+  });
+
+  items.forEach(item => {
+    item.addEventListener("click", () => {
+      hamburger.classList.remove("active");
+      navLinks.classList.remove("active");
+    });
+  });
+
+  function moveUnderline(el) {
+    underline.style.width = el.offsetWidth + "px";
+    underline.style.left = el.offsetLeft + "px";
+  }
+
+  // Default active
+  moveUnderline(document.querySelector(".nav-item.active"));
+
+  items.forEach(item => {
+    item.addEventListener("mouseenter", () => {
+      moveUnderline(item);
+    });
+
+    item.addEventListener("click", () => {
+      items.forEach(i => i.classList.remove("active"));
+      item.classList.add("active");
+      moveUnderline(item);
+    });
+  });
+
+  nav.addEventListener("mousemove", e => {
+    const rect = nav.getBoundingClientRect();
+    nav.style.setProperty("--x", `${e.clientX - rect.left}px`);
+  });
+
+  // Smooth page transitions
+  document.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.remove('page-loading');
+  });
+
+  document.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      if (link.hostname === window.location.hostname && link.target !== '_blank') {
+        e.preventDefault();
+        document.body.classList.add('page-loading');
+        setTimeout(() => {
+          window.location.href = link.href;
+        }, 150);
+      }
+    });
+  });
+</script>
+
+</html>
